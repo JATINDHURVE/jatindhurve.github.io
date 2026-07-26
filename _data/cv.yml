@@ -1,0 +1,167 @@
+cv:
+  name: Jatin Dhurve
+  label: Quantitative Research & Portfolio Analytics
+  email: jatin.dhurve@outlook.com
+  location: Frankfurt am Main, Germany
+  image: ""
+  summary: >-
+    MSc Finance (Capital Markets) graduate specializing in quantitative research, portfolio optimization,
+    risk modeling, and financial data automation. Experienced across quantitative research, ESG and scenario
+    modeling, and building production Python pipelines for portfolio analytics and reporting.
+
+  social_networks:
+    - network: LinkedIn
+      username: jatin-dhurve
+    - network: GitHub
+      username: JATINDHURVE
+
+  sections:
+    Education:
+      - institution: Frankfurt School of Finance & Management
+        location: Frankfurt am Main, Germany
+        area: "Finance (Concentration: Capital Markets)"
+        studyType: Master of Science
+        start_date: 2023-09-01
+        end_date: 2025-08-01
+        courses: "Data Analytics & Machine Learning, Statistics & Econometrics, Risk Management, Derivatives Analysis, Corporate Finance & Valuation, Financial Statement Analysis, Portfolio Management, Credit Risk Modeling"
+        highlights:
+          - "Master Thesis: Macroeconomic Indicators and Regime-Based Dynamic Portfolio Allocation — A Statistical Approach to Multi-Asset Investment."
+
+      - institution: University of Mumbai
+        location: Mumbai, India
+        area: Finance
+        studyType: Bachelor of Management Studies
+        start_date: 2020-07-01
+        end_date: 2023-04-01
+        highlights:
+          - "Bachelor Thesis: A Study on the Forex Market."
+
+    Experience:
+      - company: Effectual Capital GmbH
+        position: Intern — Quantitative Research & Product Development
+        location: Frankfurt am Main, Germany
+        start_date: 2025-10-01
+        end_date: 2026-03-01
+        highlights:
+          - "Built an automated data-extraction pipeline on the SEC EDGAR API to pull and process 100,000+ 10-K filings across 10 years, packaged as reusable Python libraries that cut manual reporting time by 60%+."
+          - "Developed an API-driven company matching and scoring pipeline reconciling 90,000+ internal records against external ticker sources (FIGI), using MICE with random-forest imputation and outlier detection to reach 75%+ validation accuracy."
+          - "Constructed optimal equity portfolio weights on the Bloomberg Terminal using proprietary ESG-externality methodology, running full rebalancing cycles evaluated on Sharpe ratio, active share, and ROE — beating the benchmark by 200-300 bps."
+          - "Built an AI-powered extraction pipeline using four LLMs (GPT, Claude, Gemini, Grok) to structure company financial data from filings and web pages, with manual validation benchmarking model accuracy across data categories."
+          - "Monitored fund performance across four strategies (equity, corporate bond, European equities, small cap), automated monthly investor reporting via Power Automate, and built dashboards and pitch decks presented to the CEO and senior leadership."
+
+      - company: Value Balancing Alliance
+        position: Working Student — Scenario Analysis & Modeling
+        location: Frankfurt am Main, Germany
+        start_date: 2024-09-01
+        end_date: 2025-08-01
+        highlights:
+          - "Built a RAG-based document analysis and report-generation system on the OpenAI API (deployed on Google Cloud/Azure) using vector embeddings, cosine-similarity search, and chunking to evaluate Japanese sustainability reports against European ESRS standards for the Development Bank of Japan."
+          - "Connected the OpenAI API directly to internal PostgreSQL databases, building prompt chains for AI-assisted pattern detection and analytical recommendations on structured datasets."
+          - "Developed impact-measurement methodologies (Resource Impact Metrics) to quantify environmental, social, and governance externalities across investment portfolios."
+          - "Performed statistical analysis on CDP and financial-impact datasets to surface ESG patterns and correlations, delivered through scenario-analysis models for sustainability risk assessment."
+
+      - company: FessorPro
+        position: Intern — Quantitative Researcher
+        location: Remote
+        start_date: 2023-09-01
+        end_date: 2024-08-01
+        highlights:
+          - "Built and optimized predictive models and equity trading strategies for Indian markets using ARIMA, time-series modeling, and decision-tree signals with walk-forward optimization and out-of-sample validation in Python."
+          - "Implemented systematic backtesting and experiment tracking across model configurations to evaluate strategy performance across market conditions."
+          - "Collaborated with the research team to refine models and align strategies with real-time market conditions."
+
+      - company: JDInvestiing
+        position: Founder
+        location: Mumbai, India
+        start_date: 2021-09-01
+        end_date: 2023-08-01
+        highlights:
+          - "Founded a data-driven financial-education initiative, training 1,000+ participants through workshops on financial markets, investment strategy, derivatives, portfolio construction, and quantitative analysis, and managing planning and logistics across workshop series."
+
+    Skills:
+      - name: Programming & Data
+        icon: fa-solid fa-code
+        keywords: "Python (scikit-learn, pandas, NumPy, statsmodels, matplotlib, Pathlib, web scraping, FFmpeg), R, SQL/PostgreSQL, SAS, Git/GitHub"
+
+      - name: AI / GenAI & Automation
+        icon: fa-solid fa-robot
+        keywords: "OpenAI API, RAG pipelines, vector embeddings, cosine similarity, prompt engineering, multi-LLM systems (GPT, Claude, Gemini, Grok), Power Automate, Task Scheduler orchestration"
+
+      - name: Machine Learning
+        icon: fa-solid fa-brain
+        keywords: "Random Forest, Decision Trees, Ensemble Methods (AdaBoost, ElasticNet, Huber Regression), Time Series (GARCH, ARIMA, HMM), Clustering, Logistic Regression, GLM, Monte Carlo Simulation"
+
+      - name: Risk & Finance Modeling
+        icon: fa-solid fa-chart-line
+        keywords: "VaR (Historical Simulation, Delta-Normal, Monte Carlo), Copula Modeling (Student-t), Extreme Value Theory, Derivatives Pricing (Black-Scholes, Bond Valuation), Mean-Variance Optimization, Bayes-Stein Shrinkage, MICE Imputation"
+
+      - name: Finance & BI Tools
+        icon: fa-solid fa-briefcase
+        keywords: "Bloomberg Terminal (BQNT, SFTP), Microsoft Excel (financial modeling), PowerBI (dashboards, KPI tracking), PowerPoint (pitch decks), Power Automate"
+
+      - name: Cloud & Infrastructure
+        icon: fa-solid fa-cloud
+        keywords: "Google Cloud, Microsoft Azure, SharePoint, SFTP server integration, REST APIs, SEC EDGAR API, Bloomberg SFTP"
+
+      - name: ESG & Sustainability
+        icon: fa-solid fa-leaf
+        keywords: "ESRS/CSRD frameworks, ESG externality measurement, Resource Impact Metrics, CDP datasets, Double Materiality, sustainability risk assessment"
+
+      - name: Languages
+        icon: fa-solid fa-language
+        keywords: "English (Fluent), Hindi (Native), Marathi (Native), German (A2, learning)"
+
+    Projects:
+      - name: Market Risk Modeling — Multi-Method VaR Estimation & Backtesting
+        start_date: 2025-11-01
+        end_date: 2025-11-01
+        summary: "Multi-asset portfolio (equities, bonds, options across EUR/USD/HKD/AUD) with full pricing functions and 1-day 99% VaR over 1,500+ trading days."
+        highlights:
+          - "Computed VaR via five methods — Historical Simulation, Delta-Normal, Monte Carlo with Student-t copulas, GARCH, and ARMA-GARCH-EVT."
+          - "Implemented copula-based dependency modeling with rolling re-estimation, PCA risk-factor bucketing, and Cramér-von-Mises goodness-of-fit testing, with systematic backtesting across all approaches."
+
+      - name: GARCH-Forecasted vs Historical Volatility in Mean-Variance Optimization
+        start_date: 2025-11-01
+        end_date: 2025-11-01
+        summary: "Compared GARCH(1,1) versus historical volatility in portfolio optimization across 46 S&P 500 stocks over 13+ years, with Bayes-Stein shrinkage and monthly rebalancing."
+        highlights:
+          - "Built parallel GARCH models in R forecasting daily volatility, constructing optimal portfolios via mean-variance optimization with volatility-based position constraints."
+          - "Achieved a 7% higher Sharpe ratio (1.36 vs 1.27) and 16% better downside protection (26% vs 30% max drawdown) at ~25% CAGR, with 10% lower portfolio volatility."
+
+      - name: Portfolio Optimization Using ML, RMT Filtering & Robust Covariance
+        start_date: 2025-09-01
+        end_date: 2025-09-01
+        summary: "Hedge-fund allocation framework combining RMT filtering, Tyler's M-Estimator, and ensemble ML (Huber Regression, AdaBoost, ElasticNet) on 18+ years of HFRI data."
+        highlights:
+          - "Achieved 37-69% R-squared and 77-85% directional accuracy across 46 quarterly rebalancing periods using 7-year rolling windows and dynamic factor constraints."
+          - "Outperformed traditional mean-variance optimization with a 69% higher Sharpe ratio (1.15 vs 0.68) and reduced max drawdown via filtered covariance matrices."
+
+      - name: Regime Identification Using Hidden Markov Models & Portfolio Optimization
+        start_date: 2025-08-01
+        end_date: 2025-08-01
+        summary: "Identified four market regimes (Recovery, Expansion, Downturn, Slowdown) via a hidden Markov model on macroeconomic indicators, Jan 1990-Mar 2025."
+        highlights:
+          - "Optimal 4-state HMM reached 100% recession-detection accuracy with 93.5% regime stability and 19.4-month average durations."
+          - "Regime-based portfolio beat the static portfolio at both risk levels — e.g. 7.22% vs 5.99% returns and a 1.22 vs 1.01 Sharpe with lower drawdown."
+
+      - name: Statistical Pairs Trading System with Walk-Forward Validation
+        start_date: 2025-11-01
+        end_date: 2025-11-01
+        summary: "End-to-end pairs-trading framework across Banking, Energy, and FMCG sectors using Johansen cointegration and AR(1) half-life filtering on 8+ years of daily data."
+        highlights:
+          - "Built a quantitative pipeline with log-price cointegration, z-score signal generation, and spread-stationarity validation under walk-forward cross-validation."
+          - "Surfaced regime-dependent performance, quantifying the practical limits of mean-reversion strategies under non-stationary conditions."
+
+      - name: Portfolio Optimization Using CAPM Expected Returns & Fundamental Analysis
+        start_date: 2025-09-01
+        end_date: 2025-10-01
+        summary: "Two-stage framework combining fundamental fund selection with CAPM-based mean-variance optimization for Indian equity mutual funds."
+        highlights:
+          - "Calculated expanding-window betas and CAPM expected returns with quarterly rebalancing on 71-month rolling windows and risk-adjusted position limits."
+          - "Reached a 4.15M INR terminal value from 1M INR (24.50% annualized, 0.85 Sharpe), outperforming five benchmarks including static MVO and passive indices over Q1 2019-Q3 2025."
+
+      - name: Indian Market Data Pipeline (ICICI Breeze API)
+        summary: "Python pipeline downloading 1-minute Indian market data (spot indices/stocks, index futures, index options for Nifty and Bank Nifty) into Parquet for research and backtesting."
+        highlights:
+          - "Built resumable downloaders that respect API rate limits and survive network failures, enabling large multi-year pulls without missing or corrupting data."
+          - "Verified expiry dates and contract details against the API and scoped options data to the current post-2025 expiry for consistency."
