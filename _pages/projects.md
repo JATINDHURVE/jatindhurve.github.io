@@ -2,10 +2,10 @@
 layout: page
 title: Personal Projects
 permalink: /projects/
-description: Quant finance projects in portfolio management, regime modeling, and market data.
+description: Quantitative research, portfolio and risk models, and trading tools. Every project links to its code on GitHub.
 nav: true
 nav_order: 1
-display_categories: [work]
+display_categories: [trading research, portfolio and risk, derivatives and tools]
 horizontal: true
 ---
 

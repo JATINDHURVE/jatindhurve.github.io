@@ -46,9 +46,9 @@ cv:
         start_date: 2026-04-01
         end_date: present
         highlights:
-          - 'Strategy F (live, Sensex options): intraday option buying on breaks of open-interest "walls," checked every 5 minutes. A trade is taken only when the order-book queue shows more buyers than sellers. Each signal is traded at 3 fixed risk-reward ratios (1:1 / 1:1.5 / 1:2), with stops and targets checked on every tick.'
-          - "Strategy F + SQ (going live Dec. 2026): the same signal traded as a defined-risk credit spread when sellers dominate traded volume on the sold strike. The wing is bought first, margin is capped, and the day has loss limits."
-          - "OI-wall family (A, A+B, C): intraday option buying and credit spreads around OI walls, with a trend-day filter and traded-volume confirmation. Forward paper-traded since Oct. 2026 on Nifty, Sensex, and Bank Nifty, with risk-reward variants run in parallel."
+          - "Strategy F (live, Sensex options): intraday option buying on changes in open-interest structure, with an order-flow confirmation filter and several fixed risk-reward exits; stops and targets checked on every tick."
+          - "Strategy F + SQ (going live Dec. 2026): the same signal expressed as a defined-risk credit spread when an order-flow condition is met, with capped margin and daily loss limits."
+          - "Open-interest family (A, A+B, C): intraday option buying and credit spreads based on open-interest structure, with trend and volume filters. Forward paper-traded since Oct. 2026 on Nifty, Sensex and Bank Nifty."
           - "Research discipline: every rule is fixed before testing and judged only out of sample, after real charges and slippage. 30+ ideas rejected on pre-set pass rules, including intraday short straddles, breakouts, dealer-gamma regimes, and RSI divergence."
           - "Risk and execution: central order service with daily loss limits, lot caps, price bands, and a kill switch, plus an account drawdown brake and a per-strategy money cap. Every live trade is checked against its paper twin to separate bad luck from process errors."
           - "Volatility forecasting: weekly GJR-GARCH (Student-t) forecasts used to set strikes for index iron condors."
@@ -136,46 +136,88 @@ cv:
         keywords: "English (Fluent), Hindi (Native), Marathi (Native), German (A2, learning)"
 
     Projects:
+      - name: Nifty Options Research — Nine-Phase Search for a Retail Edge
+        url: https://github.com/JATINDHURVE/nifty-options-research
+        summary: "Nine research phases on 15 years of Indian index data, testing whether a retail-sized account can extract an edge from Nifty index options after realistic costs."
+        highlights:
+          - "Six of nine phases were null: no direction, open-interest or regime signal beat costs (0 of 144 regime groups; best futures signal 1.9 points against a 15-point cost)."
+          - "Measured a persistent volatility risk premium (implied above realised by 2.68 vol points on 80.7% of days, in 15 of 16 years) that could not be timed or harvested at retail size."
+
+      - name: Nifty Weekly Volatility Forecast (GJR-GARCH)
+        url: https://github.com/JATINDHURVE/nifty-volatility-forecast
+        summary: "Rolling GJR-GARCH forecasts of the Nifty 50 weekly range on 15 years of daily data, turned into price bands and tested for calibration."
+        highlights:
+          - "Beat a naive baseline and India VIX on forecast error (MAE 4.19 vs 4.67 for VIX, with far smaller bias), yet a better forecast gave no ability to time the volatility premium (lift −0.16 pp)."
+          - "Diagnosed band miscalibration (71.6% containment vs 78.9% expected) as a pure scale error: volatility forecasts about 24% too small; rescaling restores 79.6%."
+
+      - name: Statistical Pairs Trading on NSE Equities (Walk-Forward, Bootstrap Null)
+        url: https://github.com/JATINDHURVE/pairs-trading-nse
+        summary: "Walk-forward Johansen cointegration study across NSE banking, energy and FMCG stocks, 2016–2026, tested against a block-bootstrap null."
+        highlights:
+          - "3,233 pair-windows, 140 selections and 296 trades: +0.90% gross but −22.5% net of costs, and no selection survived multiple-testing correction."
+          - "Synthetic pairs with cointegration destroyed by construction passed the Johansen test more often than real data (13.1% vs 11.2%), showing the selection step was finding noise. Rebuilt my first version, fixing an inverted hedge ratio, a double log transform and a stationarity filter that never ran."
+
+      - name: Black-76 Options Analytics
+        url: https://github.com/JATINDHURVE/black76-options-analytics
+        summary: "Vectorised Black-76 implied-volatility and Greeks engine (Newton + bisection) with put-call-parity forwards, an out-of-the-money smile and a reliability flag for every value."
+        highlights:
+          - "Validated on 37M+ rows of 1-minute Nifty option data; ATM implied volatility tracks India VIX with 0.92 correlation. 81 tests on synthetic option chains."
+
+      - name: Indian F&O Paper Trading Engine
+        url: https://github.com/JATINDHURVE/india-fno-paper-trading
+        summary: "Deterministic paper-trading engine for index options and futures: fills at the bid/ask, stale-quote guard, MIS square-off, expiry settlement, and dated STT, exchange, SEBI, stamp duty and GST charges."
+        highlights:
+          - "On the days I reconciled, charges matched my broker's signed contract notes to within Rs. 1. 35 tests; standard library only."
+
       - name: Market Data Infrastructure (built for my own trading)
         summary: "Real-time WebSocket recorder of every tick with best bid/ask for index options, futures, and indexes (Kotak Neo)."
         highlights:
           - "Daily cleaned Parquet history with automatic checks, and a historical downloader that respects the API budget and can resume after a failure."
 
-      - name: Options Analytics Engine (built for my own trading)
-        summary: "Black-76 implied-volatility and Greeks engine (Newton + bisection), validated on 37M+ rows."
+      - name: Indian Market Data Pipeline (ICICI Breeze API)
+        url: https://github.com/JATINDHURVE/Indian-market-data-pipeline
+        summary: "Python pipeline downloading 1-minute Indian market data (spot indices/stocks, index futures, index options for Nifty and Bank Nifty) into Parquet for research and backtesting."
         highlights:
-          - "ATM IV tracks India VIX with 0.92 correlation."
+          - "Built resumable downloaders that respect API rate limits and survive network failures, enabling large multi-year pulls without missing or corrupting data."
+          - "Verified expiry dates and contract details against the API and scoped options data to the current post-2025 expiry for consistency."
 
-      - name: Paper Trading & Reconciliation (built for my own trading)
-        summary: "Paper-trading engine filling at the live bid/ask, plus automated journals checked against signed contract notes."
-        highlights:
-          - "Charges and P&L match to within Rs. 1."
-
-      - name: Market Risk Modeling — Multi-Method VaR Estimation & Backtesting
-        start_date: 2025-11-01
-        end_date: 2025-11-01
-        summary: "Multi-asset portfolio (equities, bonds, options across EUR/USD/HKD/AUD) with full pricing functions and 1-day 99% VaR over 1,500+ trading days."
-        highlights:
-          - "Computed VaR via five methods — Historical Simulation, Delta-Normal, Monte Carlo with Student-t copulas, GARCH, and ARMA-GARCH-EVT."
-          - "Implemented copula-based dependency modeling with rolling re-estimation, PCA risk-factor bucketing, and Cramér-von-Mises goodness-of-fit testing, with systematic backtesting across all approaches."
-
-      - name: GARCH-Forecasted vs Historical Volatility in Mean-Variance Optimization
-        start_date: 2025-11-01
-        end_date: 2025-11-01
-        summary: "Compared GARCH(1,1) versus historical volatility in portfolio optimization across 46 S&P 500 stocks over 13+ years, with Bayes-Stein shrinkage and monthly rebalancing."
-        highlights:
-          - "Built parallel GARCH models in R forecasting daily volatility, constructing optimal portfolios via mean-variance optimization with volatility-based position constraints."
-          - "Achieved a 7% higher Sharpe ratio (1.36 vs 1.27) and 16% better downside protection (26% vs 30% max drawdown) at ~25% CAGR, with 10% lower portfolio volatility."
-
-      - name: Portfolio Optimization Using ML, RMT Filtering & Robust Covariance
+      - name: CAPM-Based Portfolio Optimisation of Indian Mutual Funds
+        url: https://github.com/JATINDHURVE/capm-mutual-fund-portfolio-optimization
         start_date: 2025-09-01
-        end_date: 2025-09-01
-        summary: "Hedge-fund allocation framework combining RMT filtering, Tyler's M-Estimator, and ensemble ML (Huber Regression, AdaBoost, ElasticNet) on 18+ years of HFRI data."
+        end_date: 2025-10-01
+        summary: "Quarterly CAPM-based vs historical mean-variance optimisation of eight Indian equity funds, with risk-parity, equal-weight and Nifty benchmarks, Q1 2019–Q3 2025. Fund selection by Sayali Patil; quantitative modelling by me."
         highlights:
-          - "Achieved 37-69% R-squared and 77-85% directional accuracy across 46 quarterly rebalancing periods using 7-year rolling windows and dynamic factor constraints."
-          - "Outperformed traditional mean-variance optimization with a 69% higher Sharpe ratio (1.15 vs 0.68) and reduced max drawdown via filtered covariance matrices."
+          - "Best portfolio grew ₹10 lakh to ₹40.4 lakh (23.0% p.a., Sharpe 0.84); CAPM and historical-mean optimisation finished level, and equal weighting came within about 1.3 pp a year."
+          - "Rebuilt on free public data (AMFI, Yahoo, FRED), reproducing the original results to the rupee and fixing six issues, including an annual/monthly units mismatch in the CAPM formula and benchmarks measured over different periods."
+
+      - name: Merton's Optimal Portfolio on Dow Jones Stocks
+        url: https://github.com/JATINDHURVE/merton-optimal-portfolio-dow-jones
+        start_date: 2024-10-01
+        end_date: 2025-01-01
+        summary: "Merton's continuous-time optimal portfolio, its daily hedge, Markowitz and Bayesian Merton for the 29 Dow Jones members of January 2010, tested 2010–2024 (Frankfurt School, Portfolio Optimization in Continuous Time)."
+        highlights:
+          - "With hindsight drift, Merton beat buy and hold on 29 of 29 stocks; with drift estimated out of sample (2005–2009), on 11 of 29, with a median outcome equal to buy and hold."
+          - "Showed the hedge replicates Merton's formula only when volatility is right (median gap −1.3% with realised volatility vs +24% with crisis-era estimates)."
+
+      - name: Market Risk Modelling — Multi-Method VaR & Backtesting
+        url: https://github.com/JATINDHURVE/market-risk-var-models
+        start_date: 2024-04-01
+        end_date: 2024-05-01
+        summary: "Frankfurt School group project: one-day 95% VaR for a 55-risk-factor multi-currency portfolio (equities, zero bonds and options in 8 currencies) over 1,500 trading days, rebuilt as a tested Python package."
+        highlights:
+          - "Historical simulation, delta-normal, Monte Carlo with a Student-t copula (AIC-chosen marginals, PCA bucketing, Cramér-von Mises tests), ARMA-GARCH and ARMA-GARCH-EVT; plain GARCH was tried and dropped."
+          - "Binomial backtests: historical simulation (92) and t-copula Monte Carlo (91) inside the 59–92 band; delta-normal too conservative (50); ARMA-GARCH far too aggressive (198), much improved by EVT (98)."
+
+      - name: FX Dual Currency Deposit Pricer
+        url: https://github.com/JATINDHURVE/fx-dual-currency-deposit-pricer
+        start_date: 2025-01-01
+        end_date: 2025-02-01
+        summary: "Frankfurt School group project (FX Options & Structured Products): pricing a 6-month EUR-USD dual currency deposit with Garman-Kohlhagen and a delta-based volatility smile."
+        highlights:
+          - "Solvers for strike, enhanced rate and sales margin, plus delta hedge and 3-month unwind analysis: 10M EUR at strike 1.17 earns 4.69% p.a. vs −0.20% on a plain deposit; ignoring the smile overstates the rate by up to 0.35 pp."
 
       - name: Regime Identification Using Hidden Markov Models & Portfolio Optimization
+        url: https://github.com/JATINDHURVE/Regime-Identification-using-Hidden-Markov-Model-and-Portfolio-optimization
         start_date: 2025-08-01
         end_date: 2025-08-01
         summary: "Identified four market regimes (Recovery, Expansion, Downturn, Slowdown) via a hidden Markov model on macroeconomic indicators, Jan 1990-Mar 2025."
@@ -183,24 +225,20 @@ cv:
           - "Optimal 4-state HMM reached 100% recession-detection accuracy with 93.5% regime stability and 19.4-month average durations."
           - "Regime-based portfolio beat the static portfolio at both risk levels — e.g. 7.22% vs 5.99% returns and a 1.22 vs 1.01 Sharpe with lower drawdown."
 
-      - name: Statistical Pairs Trading System with Walk-Forward Validation
+      - name: Portfolio Optimization Using ML, RMT Filtering & Robust Covariance
+        url: https://github.com/JATINDHURVE/Portfolio-Optimization-on-Hedge-Fund-Indices
+        start_date: 2025-09-01
+        end_date: 2025-09-01
+        summary: "Hedge-fund allocation framework combining RMT filtering, Tyler's M-Estimator, and ensemble ML (Huber Regression, AdaBoost, ElasticNet) on 18+ years of HFRI data."
+        highlights:
+          - "Achieved 37-69% R-squared and 77-85% directional accuracy across 46 quarterly rebalancing periods using 7-year rolling windows and dynamic factor constraints."
+          - "Outperformed traditional mean-variance optimization with a 69% higher Sharpe ratio (1.15 vs 0.68) and reduced max drawdown via filtered covariance matrices."
+
+      - name: GARCH-Forecasted vs Historical Volatility in Mean-Variance Optimization
+        url: https://github.com/JATINDHURVE/GARCH-Forecasted-vs-Historical-Volatility-in-Mean-Variance-Optimization
         start_date: 2025-11-01
         end_date: 2025-11-01
-        summary: "End-to-end pairs-trading framework across Banking, Energy, and FMCG sectors using Johansen cointegration and AR(1) half-life filtering on 8+ years of daily data."
+        summary: "Compared GARCH(1,1) versus historical volatility in portfolio optimization across 46 S&P 500 stocks over 13+ years, with Bayes-Stein shrinkage and monthly rebalancing."
         highlights:
-          - "Built a quantitative pipeline with log-price cointegration, z-score signal generation, and spread-stationarity validation under walk-forward cross-validation."
-          - "Surfaced regime-dependent performance, quantifying the practical limits of mean-reversion strategies under non-stationary conditions."
-
-      - name: Portfolio Optimization Using CAPM Expected Returns & Fundamental Analysis
-        start_date: 2025-09-01
-        end_date: 2025-10-01
-        summary: "Two-stage framework combining fundamental fund selection with CAPM-based mean-variance optimization for Indian equity mutual funds."
-        highlights:
-          - "Calculated expanding-window betas and CAPM expected returns with quarterly rebalancing on 71-month rolling windows and risk-adjusted position limits."
-          - "Reached a 4.15M INR terminal value from 1M INR (24.50% annualized, 0.85 Sharpe), outperforming five benchmarks including static MVO and passive indices over Q1 2019-Q3 2025."
-
-      - name: Indian Market Data Pipeline (ICICI Breeze API)
-        summary: "Python pipeline downloading 1-minute Indian market data (spot indices/stocks, index futures, index options for Nifty and Bank Nifty) into Parquet for research and backtesting."
-        highlights:
-          - "Built resumable downloaders that respect API rate limits and survive network failures, enabling large multi-year pulls without missing or corrupting data."
-          - "Verified expiry dates and contract details against the API and scoped options data to the current post-2025 expiry for consistency."
+          - "Built parallel GARCH models in R forecasting daily volatility, constructing optimal portfolios via mean-variance optimization with volatility-based position constraints."
+          - "Achieved a 7% higher Sharpe ratio (1.36 vs 1.27) and 16% better downside protection (26% vs 30% max drawdown) at ~25% CAGR, with 10% lower portfolio volatility."
