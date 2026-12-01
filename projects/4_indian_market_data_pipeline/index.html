@@ -24,7 +24,7 @@ ninja.data = [{
     },
   },{id: "nav-personal-projects",
           title: "Personal Projects",
-          description: "Quant finance projects in portfolio management, regime modeling, and market data.",
+          description: "Quantitative research, portfolio and risk models, and trading tools. Every project links to its code on GitHub.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
@@ -43,7 +43,27 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
-        },{id: "projects-regime-identification-using-hidden-markov-model-and-portfolio-optimization",
+        },{id: "projects-market-risk-multi-method-value-at-risk",
+          title: 'Market Risk: Multi-Method Value at Risk',
+          description: "Frankfurt School group project: one-day 95% VaR for a multi-currency portfolio of stocks, bonds and options, six ways, with binomial, Kupiec and Christoffersen backtests. Rebuilt as a tested Python package.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/10_var_models/";
+            },},{id: "projects-black-76-options-analytics",
+          title: 'Black-76 Options Analytics',
+          description: "A vectorised Black-76 engine that turns index option prices into a forward, implied volatility and Greeks for every strike, with a reliability flag on each value. Validated on 37M+ rows of 1-minute Nifty data.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/11_black76_options_analytics/";
+            },},{id: "projects-fx-dual-currency-deposit-pricer",
+          title: 'FX Dual Currency Deposit Pricer',
+          description: "Frankfurt School group project: pricing a 6-month EUR-USD dual currency deposit with Garman-Kohlhagen and a volatility smile, with strike, rate and margin solvers, delta hedge and early unwind.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/12_fx_dual_currency_deposit/";
+            },},{id: "projects-indian-f-amp-o-paper-trading-engine",
+          title: 'Indian F&amp;amp;O Paper Trading Engine',
+          description: "A deterministic paper-trading engine for Indian index options and futures that fills at the bid/ask and charges what a contract note would: STT, exchange, SEBI, stamp duty and GST, dated by trade date.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/13_india_fno_paper_trading/";
+            },},{id: "projects-regime-identification-using-hidden-markov-model-and-portfolio-optimization",
           title: 'Regime Identification Using Hidden Markov Model and Portfolio Optimization',
           description: "A regime-aware allocation framework that identifies four market regimes (Recovery, Expansion, Downturn, Slowdown) from macroeconomic indicators using a Hidden Markov Model, then drives dynamic multi-asset allocation. The 4-state HMM reached 100% recession detection across major downturns with 93.5% regime stability, validated against NBER dates. Regime-based portfolios beat static allocation at every risk level tested, improving Sharpe from 1.01 to 1.22 while cutting drawdown from 19% to 13.7%. Methods: Hidden Markov Models, mean-variance optimization, macroeconomic regime detection (VIX, PMI, yield curve).",
           section: "Projects",handler: () => {
@@ -63,6 +83,31 @@ ninja.data = [{
           description: "A data pipeline that downloads historical Indian market data (spot indices and stocks, index futures, and Nifty/Bank Nifty index options) from the ICICI Direct Breeze API at 1-minute resolution, stored as Parquet for research and backtesting. Downloaders resume after interruptions, respect API rate limits, and handle network failures so large multi-year datasets stay complete and uncorrupted. Contract details and expiry dates are verified against the API rather than assumed. Methods: Python, pandas, PyArrow, REST API integration.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/4_indian_market_data_pipeline/";
+            },},{id: "projects-nifty-options-research",
+          title: 'Nifty Options Research',
+          description: "Nine research phases on 15 years of Indian index data testing whether a retail account can extract an edge from Nifty options. Six phases were null: no tradeable edge survived realistic costs.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/5_nifty_options_research/";
+            },},{id: "projects-forecasting-nifty-39-s-weekly-range",
+          title: 'Forecasting Nifty&amp;#39;s Weekly Range',
+          description: "Rolling GJR-GARCH forecasts of the Nifty 50 weekly range on 15 years of daily data. The forecast beat India VIX, but the price bands were miscalibrated, and the cause was diagnosed as a pure scale error.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/6_nifty_volatility_forecast/";
+            },},{id: "projects-statistical-pairs-trading-on-nse-equities",
+          title: 'Statistical Pairs Trading on NSE Equities',
+          description: "A walk-forward Johansen cointegration study of NSE banking, energy and FMCG stocks, 2016–2026, tested against a bootstrap null. Result: −22.5% net of costs, and no selection survived multiple-testing correction.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/7_pairs_trading_nse/";
+            },},{id: "projects-capm-portfolio-optimisation-of-indian-mutual-funds",
+          title: 'CAPM Portfolio Optimisation of Indian Mutual Funds',
+          description: "CAPM-based vs historical mean-variance optimisation of eight Indian equity funds, Q1 2019–Q3 2025, with Sayali Patil. The best portfolio grew ₹10 lakh to ₹40.4 lakh (23.0% a year), but equal weighting came within 1.3 points.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/8_capm_mutual_funds/";
+            },},{id: "projects-merton-39-s-optimal-portfolio-on-dow-jones-stocks",
+          title: 'Merton&amp;#39;s Optimal Portfolio on Dow Jones Stocks',
+          description: "Merton&#39;s continuous-time optimal portfolio, Markowitz and Bayesian Merton on the 29 Dow Jones stocks of January 2010, tested 2010–2024. With hindsight it beat buy and hold on every stock; without it, on 11 of 29.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_merton_portfolio/";
             },},{
         id: 'social-email',
         title: 'email',
